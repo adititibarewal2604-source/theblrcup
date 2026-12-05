@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The BLR Cup — Sports. Connections. Good vibes.</title>
+<meta name="description" content="The BLR Cup: badminton, pickleball, football, padel and tug of war for Bengaluru's founders and operators. Sat, Dec 19, 3–9 PM at The Social Grid, Koramangala.">
+<meta name="theme-color" content="#B3203C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The BLR Cup — Sports. Connections. Good vibes.">
+<meta property="og:description" content="Five sports, one cup. Sat, Dec 19 · 3–9 PM · The Social Grid, Koramangala.">
+<meta property="og:image" content="https://theblrcup.in/assets/hero.jpg">
+<meta property="og:url" content="https://theblrcup.in/">
+<link rel="canonical" href="https://theblrcup.in/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23B3203C'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-weight='900' font-style='italic' font-size='30' fill='%23fff' text-anchor='middle'%3EBLR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#B3203C}a:hover{color:#1E1A1B}
+*{box-sizing:border-box}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(rgba(179,32,60,.07) 1px,transparent 1px);background-size:5px 5px}
+@keyframes rise{from{opacity:0;transform:translateY(40px) skewX(-8deg)}to{opacity:1;transform:translateY(0) skewX(-8deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+@keyframes shuttle{0%{transform:translate(-40vw,140px) rotate(-60deg);opacity:0}12%{opacity:1}55%{transform:translate(0,-20px) rotate(-20deg)}100%{transform:translate(40vw,60px) rotate(30deg);opacity:0}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes marqueeRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes slash{0%,100%{transform:translateX(0) skewX(-20deg)}50%{transform:translateX(18px) skewX(-20deg)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(-4deg)}}
+@keyframes ball{0%{transform:translate(0,0)}25%{transform:translate(60px,-80px)}50%{transform:translate(120px,0)}75%{transform:translate(60px,-50px)}100%{transform:translate(0,0)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(179,32,60,.5)}50%{box-shadow:0 0 0 14px rgba(179,32,60,0)}}
+@keyframes tick{0%{transform:translateY(-6px);opacity:.3}100%{transform:none;opacity:1}}
+@keyframes pop{0%{transform:scale(.85) rotate(-3deg);opacity:0}60%{transform:scale(1.05) rotate(-1deg);opacity:1}100%{transform:scale(1) rotate(-1.5deg)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+.t-rise{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.6s}
+.fade{animation:fadeUp .9s cubic-bezier(.2,.8,.2,1) both}
+.swoosh{stroke-dasharray:1400;animation:draw 1.6s .5s cubic-bezier(.6,0,.2,1) both}
+.shuttle{animation:shuttle 5.5s 1.2s ease-in-out infinite}
+.marquee{display:flex;width:max-content;animation:marquee 28s linear infinite}
+.marquee-rev{display:flex;width:max-content;animation:marqueeRev 34s linear infinite}
+.slash{animation:slash 6s ease-in-out infinite}
+.bob{animation:bob 4s ease-in-out infinite}
+.ball{animation:ball 2.4s ease-in-out infinite}
+.pulse{animation:pulse 2s ease-out infinite}
+.num{animation:tick .35s ease-out}
+.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
+.nudge{animation:nudge 1.4s ease-in-out infinite}
+.sport{transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s,color .3s}
+.sport:hover{transform:translateY(-10px) rotate(-1.5deg);background:#B3203C;color:#FFFFFF}
+.sport:hover .sport-ico{transform:rotate(-12deg) scale(1.1)}
+.sport-ico{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.shot{transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.shot:hover{transform:scale(1.03) rotate(0deg)!important;z-index:2}
+.cta{transition:transform .2s,background .2s}
+.cta:hover{transform:translateY(-3px) rotate(-1deg)}
+.cta-light:hover{color:#FFFFFF}
+.cta-dark:hover{color:#B3203C}
+.hero-img{animation:fadeUp 1.2s .7s cubic-bezier(.2,.8,.2,1) both}
+.swipe,.mbar{display:none}
+
+/* cursor dot */
+.cur-dot{position:fixed;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;background:#B3203C;border-radius:50%;box-shadow:0 0 0 3px #FFFFFF;pointer-events:none;z-index:60;opacity:0;transition:opacity .3s}
+@media (hover:none),(pointer:coarse){.cur-dot{display:none}}
+html{scroll-behavior:smooth}
+:focus-visible{outline:3px solid #1E1A1B;outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:#1E1A1B;color:#fff;padding:10px 16px}
+.skip:focus{left:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:#1E1A1B;color:#fff;padding:14px 22px;border-radius:999px;font-weight:800;font-style:italic;text-transform:uppercase;font-size:14px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:80;max-width:calc(100% - 32px);text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.cur-ball,.cur-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:60;opacity:0;transition:opacity .3s,width .2s,height .2s}
+/* tug game */
+@keyframes jolt{0%{transform:translateX(0)}30%{transform:translateX(6px)}100%{transform:translateX(0)}}
+@keyframes leanL{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(-20deg)}}
+@keyframes leanR{0%,100%{transform:rotate(14deg)}50%{transform:rotate(20deg)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.jolt{animation:jolt .18s ease-out}
+.leanL{transform-origin:bottom center;animation:leanL .9s ease-in-out infinite}
+.leanR{transform-origin:bottom center;animation:leanR .9s ease-in-out infinite}
+.live{animation:blink 1s steps(2) infinite}
+.pullbtn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .08s}
+.pullbtn:active{transform:scale(.92)}
+/* scroll-driven motion */
+@keyframes slamIn{from{opacity:0;transform:translateY(90px) skewY(5deg) scale(.94)}to{opacity:1;transform:none}}
+@keyframes stretchOut{to{transform:scaleY(1.18) scaleX(.94);letter-spacing:.01em}}
+@keyframes spinScroll{to{transform:rotate(360deg)}}
+@supports (animation-timeline: view()){
+@media (prefers-reduced-motion:no-preference){
+.reveal{animation:slamIn linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+.stretch{transform-origin:center top;animation:stretchOut linear both;animation-timeline:scroll(root);animation-range:0 700px}
+.scrollspin{animation:spinScroll linear both;animation-timeline:scroll(root)}
+}
+}
+@media (hover:none){.cur-ring{display:none}}
+@media (max-width:760px){
+.navlinks,.hdr-cta{display:none!important}
+.hdr{padding:14px 20px!important}
+.hero{padding-top:28px!important}
+.tag{font-size:12px!important;letter-spacing:.14em!important;gap:10px!important}
+.hero-img{margin:24px -12% 0!important}
+.info{transform:none!important;display:grid!important;grid-template-columns:1fr 1fr;margin-top:-8px!important}
+.info>div{transform:none!important;border-right:none!important;padding:16px 18px!important;border-bottom:1px solid #3A3435}
+.info .v{font-size:20px!important}
+.cdwrap{padding:48px 0 56px!important}
+.cdrow{gap:8px!important}
+.cd{width:76px!important;padding:12px 0 10px!important;box-shadow:4px 4px 0 #B3203C!important;border-width:2px!important}
+.cd .n{font-size:34px!important}
+.cd .l{font-size:10px!important;letter-spacing:.12em!important}
+.mq1{font-size:28px!important}
+.mq2{font-size:15px!important}
+.sec{padding-top:44px!important;padding-bottom:44px!important}
+#sports{padding-bottom:8px!important}
+#gallery{padding-top:24px!important}
+#sports>div:first-child,#gallery>div>div:first-child{margin-bottom:20px!important}
+#warmup>div>div:first-child{margin-bottom:20px!important}
+#how h2{margin-bottom:28px!important}
+.who{padding:44px 5% 40px!important}
+.reg{padding-top:52px!important}
+.sports{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -5%!important;padding:0 5% 20px!important;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.sports>.sport{flex:0 0 74%;scroll-snap-align:center;min-height:260px!important}
+.gallery{display:grid!important;grid-template-rows:repeat(2,168px)!important;grid-auto-rows:168px!important;grid-auto-flow:column dense!important;grid-auto-columns:40vw!important;grid-template-columns:none!important;gap:14px!important;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -5%!important;padding:14px 5% 26px!important;scrollbar-width:none;scroll-padding:0 5%}
+.gallery::-webkit-scrollbar{display:none}
+.gallery>*{grid-row:auto!important;grid-column:auto!important;height:auto!important;scroll-snap-align:start}
+.gallery>.tall{grid-row:span 2!important}
+.gallery>.wide,.gallery>.comic-tile{grid-column:span 2!important}
+.gallery>*:nth-child(odd){transform:rotate(-1.6deg)!important}
+.gallery>*:nth-child(even){transform:rotate(1.4deg)!important}
+.swipe{display:flex!important}
+.who-pad{padding:36px 24px!important}
+.who-art{min-height:260px!important}
+.squad-card{padding:32px 20px!important;box-shadow:8px 8px 0 #B3203C!important}
+.reg{padding-bottom:64px!important}
+.game-card{padding:28px 18px!important}
+.fig{width:46px!important;height:70px!important}
+.mbar{display:flex!important;transition:opacity .3s,transform .3s}
+.mbar.off{opacity:0;transform:translateY(24px);pointer-events:none}
+.mslash{display:none!important}
+
+.regbtn{font-size:18px!important;padding:0 26px!important}
+.ball{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){
+*{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#register">Skip to event details</a>
+<div style="font-family: Archivo, system-ui, sans-serif; color: #1E1A1B; background: #FFFFFF; position: relative; overflow: clip">
+<main>
+
+
+
+<!-- NAV -->
+<header class="hdr" style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 5%; border-bottom: 2px solid #1E1A1B">
+<a href="#top" style="text-decoration: none; color: #1E1A1B; font-weight: 900; font-style: italic; font-size: 26px; letter-spacing: -0.02em; font-stretch: 112%">THE BLR CUP<span style="color: #B3203C">.</span></a>
+<nav class="navlinks" aria-label="Main" style="display: flex; gap: 32px; font-weight: 700; font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase">
+<a href="#sports" style="color: #1E1A1B; text-decoration: none">Sports</a>
+<a href="#gallery" style="color: #1E1A1B; text-decoration: none">Last edition</a>
+<a href="#register" style="color: #1E1A1B; text-decoration: none">Dec 19</a>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="top" class="hero" style="position: relative; padding: 48px 5% 0">
+<div class="grain"></div>
+<div class="fade tag" style="display: flex; align-items: center; gap: 20px; justify-content: center; font-weight: 800; font-style: italic; font-size: 18px; letter-spacing: 0.22em; text-transform: uppercase">
+<span style="flex: 1; max-width: 140px; height: 3px; background: #B3203C"></span>
+<span>Play hard. Meet your people.</span>
+<span style="flex: 1; max-width: 140px; height: 3px; background: #B3203C"></span>
+</div>
+
+<div style="position: relative; text-align: center; margin-top: 24px">
+<svg aria-hidden="true" viewBox="0 0 1200 300" preserveAspectRatio="none" style="position: absolute; left: 0; top: 34%; width: 100%; height: 42%; z-index: 0">
+<path class="swoosh" d="M40 250 C 300 140, 700 60, 1170 40" fill="none" stroke="#B3203C" stroke-width="26" stroke-linecap="round"></path>
+<path class="swoosh" d="M600 140 C 820 90, 1000 60, 1180 20" fill="none" stroke="#B3203C" stroke-width="8" stroke-linecap="round" style="animation-delay: .9s"></path>
+</svg>
+<div style="position: absolute; left: 50%; top: 12%; z-index: 1; pointer-events: none">
+<svg class="shuttle" aria-hidden="true" width="90" height="90" viewBox="0 0 64 64" fill="none">
+<circle cx="14" cy="50" r="9" fill="#B3203C"></circle>
+<path d="M20 44 L50 8 L58 16 Z" fill="#B3203C" opacity=".8"></path>
+<path d="M20 44 L38 4 M20 44 L60 26 M20 44 L50 8 M20 44 L58 16" stroke="#1E1A1B" stroke-width="2"></path>
+</svg>
+</div>
+<h1 class="stretch" style="position: relative; z-index: 2; margin: 0; font-weight: 900; font-style: italic; font-stretch: 115%; line-height: 0.82; letter-spacing: -0.04em; text-transform: uppercase; color: #1E1A1B">
+<span class="t-rise d1" style="font-size: clamp(40px, 7vw, 110px); display: block">The</span>
+<span class="t-rise d2" style="font-size: clamp(116px, 21vw, 330px)">BLR</span>
+<span class="t-rise d3" style="font-size: clamp(116px, 21vw, 330px); display: block">CUP</span>
+</h1>
+<p class="t-rise d4" style="position: relative; z-index: 2; margin: 20px 0 0; font-weight: 800; font-style: italic; font-stretch: 85%; font-size: clamp(22px, 3vw, 44px); text-transform: uppercase; letter-spacing: -0.01em">Sports. Connections. <span style="white-space: nowrap; background: #B3203C; color: #FFFFFF; padding: 0 8px">Good vibes.</span></p>
+</div>
+
+<!-- hero image -->
+<div class="hero-img" style="position: relative; margin: 40px auto 0; max-width: 1240px">
+<div class="slash" aria-hidden="true" style="position: absolute; right: -4%; bottom: 22%; width: 30%; height: 14px; background: #B3203C; z-index: 0; animation-delay: -3s"></div>
+<img src="assets/hero.jpg" width="1024" height="610" fetchpriority="high" alt="Players mid-action across football, badminton, padel and tug of war" style="position: relative; z-index: 1; display: block; width: 100%; height: auto; mix-blend-mode: multiply">
+</div>
+
+<!-- info bar -->
+<div class="info" style="position: relative; z-index: 3; max-width: 1240px; margin: -24px auto 0; background: #1E1A1B; color: #FFFFFF; display: flex; flex-wrap: wrap; transform: skewX(-6deg)">
+<div style="flex: 1 1 200px; padding: 24px 32px; border-right: 1px solid #3A3435; transform: skewX(6deg)">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #E9B8C2">When</div>
+<div class="v" style="font-size: 32px; font-weight: 900; font-style: italic">Sat, Dec 19</div>
+</div>
+<div style="flex: 1 1 200px; padding: 24px 32px; border-right: 1px solid #3A3435; transform: skewX(6deg)">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #E9B8C2">Kick-off</div>
+<div class="v" style="font-size: 32px; font-weight: 900; font-style: italic">3 – 9 PM</div>
+</div>
+<div style="flex: 1 1 200px; padding: 24px 32px; border-right: 1px solid #3A3435; transform: skewX(6deg)">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #E9B8C2">Squad</div>
+<div class="v" style="font-size: 32px; font-weight: 900; font-style: italic">5 per team</div>
+</div>
+<div style="flex: 1 1 200px; padding: 24px 32px; transform: skewX(6deg)">
+<div style="font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: #E9B8C2">Where</div>
+<div class="v" style="font-size: 32px; font-weight: 900; font-style: italic">The Social Grid, Koramangala</div>
+</div>
+</div>
+
+<!-- countdown -->
+<div class="cdwrap" style="display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 72px 0 80px">
+<div style="font-weight: 800; font-size: 14px; letter-spacing: 0.3em; text-transform: uppercase">First serve in</div>
+<div class="cdrow" role="timer" aria-label="Countdown to kick-off" style="display: flex; justify-content: center; gap: 16px">
+<div class="cd" style="width: 140px; padding: 18px 0 14px; border: 3px solid #1E1A1B; background: #FFFFFF; text-align: center; box-shadow: 8px 8px 0 #B3203C">
+<div class="n" id="cd-d" style="font-size: 64px; font-weight: 900; font-style: italic; line-height: 1; font-variant-numeric: tabular-nums">00</div>
+<div class="l" style="margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase">Days</div>
+</div>
+<div class="cd" style="width: 140px; padding: 18px 0 14px; border: 3px solid #1E1A1B; background: #FFFFFF; text-align: center; box-shadow: 8px 8px 0 #B3203C">
+<div class="n" id="cd-h" style="font-size: 64px; font-weight: 900; font-style: italic; line-height: 1; font-variant-numeric: tabular-nums">00</div>
+<div class="l" style="margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase">Hours</div>
+</div>
+<div class="cd" style="width: 140px; padding: 18px 0 14px; border: 3px solid #1E1A1B; background: #FFFFFF; text-align: center; box-shadow: 8px 8px 0 #B3203C">
+<div class="n" id="cd-m" style="font-size: 64px; font-weight: 900; font-style: italic; line-height: 1; font-variant-numeric: tabular-nums">00</div>
+<div class="l" style="margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase">Mins</div>
+</div>
+<div class="cd" style="width: 140px; padding: 18px 0 14px; border: 3px solid #1E1A1B; background: #FFFFFF; text-align: center; box-shadow: 8px 8px 0 #B3203C">
+<div class="n" id="cd-s" style="font-size: 64px; font-weight: 900; font-style: italic; line-height: 1; font-variant-numeric: tabular-nums">00</div>
+<div class="l" style="margin-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase">Secs</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- MARQUEE -->
+<section aria-label="Sports at the BLR Cup" style="position: relative; background: #B3203C; border-top: 3px solid #1E1A1B; border-bottom: 3px solid #1E1A1B; padding: 18px 0; overflow: hidden; transform: rotate(-2deg); margin: 0 -2%">
+<div class="marquee mq1" style="gap: 48px; font-weight: 900; font-style: italic; font-size: 44px; text-transform: uppercase; white-space: nowrap; color: #FFFFFF">
+<span>Badminton ✕ Pickleball ✕ Football ✕ Padel ✕ Tug of war ✕ </span>
+<span>Badminton ✕ Pickleball ✕ Football ✕ Padel ✕ Tug of war ✕ </span>
+<span>Badminton ✕ Pickleball ✕ Football ✕ Padel ✕ Tug of war ✕ </span>
+<span>Badminton ✕ Pickleball ✕ Football ✕ Padel ✕ Tug of war ✕ </span>
+</div>
+</section>
+<section aria-hidden="true" style="background: #1E1A1B; padding: 14px 0; overflow: hidden; transform: rotate(1.2deg); margin: -10px -2% 0">
+<div class="marquee-rev mq2" style="gap: 40px; font-weight: 800; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; color: #FFFFFF">
+<span>Founders · Operators · Builders · Sweat · Banter · Trophies · New friends · </span>
+<span>Founders · Operators · Builders · Sweat · Banter · Trophies · New friends · </span>
+<span>Founders · Operators · Builders · Sweat · Banter · Trophies · New friends · </span>
+<span>Founders · Operators · Builders · Sweat · Banter · Trophies · New friends · </span>
+</div>
+</section>
+
+
+<!-- SQUAD NAME GENERATOR -->
+<section id="sports" class="sec" style="position: relative; padding: 120px 5% 32px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; max-width: 1240px; margin: 0 auto 48px">
+<h2 class="reveal" style="margin: 0; font-weight: 900; font-style: italic; font-stretch: 110%; font-size: clamp(52px, 8vw, 120px); line-height: 0.85; letter-spacing: -0.03em; text-transform: uppercase">Five sports.<br><span style="color: #FFFFFF; -webkit-text-stroke: 2px #B3203C; text-shadow: 4px 4px 0 #B3203C">One cup.</span></h2>
+<p style="margin: 0; max-width: 380px; font-size: 18px; line-height: 1.5">Sign up solo, with a friend or as a full squad — we&#39;ll make up the numbers so everyone lands in a team of 5. Then your squad competes in all five sports: racquets, boots and rope.</p>
+</div>
+<div class="swipe" style="align-items: center; gap: 10px; margin-bottom: 16px; font-weight: 800; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #B3203C">Swipe the sports <span class="nudge" style="display: inline-block">→</span></div>
+<div class="sports reveal" style="max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px">
+
+<div class="sport" style="position: relative; border: 3px solid #1E1A1B; background: #FFFFFF; padding: 28px 24px 24px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.2em">01</div>
+<svg class="sport-ico" aria-hidden="true" width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="46" r="8"></circle><path d="M24 40 L46 10 M24 40 L54 18 M24 40 L36 8 M24 40 L58 30 M36 8 L46 10 L54 18 L58 30"></path></svg>
+<div>
+<h3 style="margin: 0; font-weight: 900; font-style: italic; font-size: 32px; text-transform: uppercase">Badminton</h3>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45">Fast hands, faster smashes.</p>
+</div>
+</div>
+
+<div class="sport" style="position: relative; border: 3px solid #1E1A1B; background: #FFFFFF; padding: 28px 24px 24px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.2em">02</div>
+<svg class="sport-ico" aria-hidden="true" width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="6" width="26" height="32" rx="12"></rect><path d="M23 38 L23 56"></path><circle cx="50" cy="48" r="7"></circle><circle cx="48" cy="46" r="1"></circle><circle cx="53" cy="49" r="1"></circle></svg>
+<div>
+<h3 style="margin: 0; font-weight: 900; font-style: italic; font-size: 32px; text-transform: uppercase">Pickleball</h3>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45">Dink, drive, trash-talk.</p>
+</div>
+</div>
+
+<div class="sport" style="position: relative; border: 3px solid #1E1A1B; background: #FFFFFF; padding: 28px 24px 24px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.2em">03</div>
+<svg class="sport-ico" aria-hidden="true" width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="32" r="24"></circle><path d="M32 20 L42 27 L38 39 L26 39 L22 27 Z"></path><path d="M32 20 L32 8 M42 27 L54 23 M38 39 L45 50 M26 39 L19 50 M22 27 L10 23"></path></svg>
+<div>
+<h3 style="margin: 0; font-weight: 900; font-style: italic; font-size: 32px; text-transform: uppercase">Football</h3>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45">Small pitch. Big egos.</p>
+</div>
+</div>
+
+<div class="sport" style="position: relative; border: 3px solid #1E1A1B; background: #FFFFFF; padding: 28px 24px 24px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.2em">04</div>
+<svg class="sport-ico" aria-hidden="true" width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6 C46 6 52 16 52 26 C52 36 44 42 36 42 L28 42 C20 42 12 36 12 26 C12 16 18 6 32 6 Z"></path><path d="M28 42 L28 58 L36 58 L36 42"></path><circle cx="26" cy="20" r="1.5"></circle><circle cx="38" cy="20" r="1.5"></circle><circle cx="32" cy="28" r="1.5"></circle><circle cx="24" cy="32" r="1.5"></circle><circle cx="40" cy="32" r="1.5"></circle></svg>
+<div>
+<h3 style="margin: 0; font-weight: 900; font-style: italic; font-size: 32px; text-transform: uppercase">Padel</h3>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45">Off the glass, into the group chat.</p>
+</div>
+</div>
+
+<div class="sport" style="position: relative; border: 3px solid #1E1A1B; background: #FFFFFF; padding: 28px 24px 24px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between">
+<div style="font-size: 14px; font-weight: 800; letter-spacing: 0.2em">05</div>
+<svg class="sport-ico" aria-hidden="true" width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 34 C12 30 16 38 24 34 C32 30 36 38 44 34 C52 30 56 38 60 34"></path><circle cx="16" cy="18" r="5"></circle><path d="M16 23 L20 33 M20 33 L14 48 M20 33 L26 46"></path><circle cx="48" cy="18" r="5"></circle><path d="M48 23 L44 33 M44 33 L50 48 M44 33 L38 46"></path></svg>
+<div>
+<h3 style="margin: 0; font-weight: 900; font-style: italic; font-size: 32px; text-transform: uppercase">Tug of war</h3>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.45">The grand finale. Pull together.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- GALLERY -->
+
+<section id="gallery" class="sec" style="position: relative; padding: 48px 5% 110px">
+<div style="max-width: 1240px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 40px">
+<h2 class="reveal" style="margin: 0; font-weight: 900; font-style: italic; font-stretch: 110%; font-size: clamp(48px, 7vw, 104px); line-height: 0.88; letter-spacing: -0.03em; text-transform: uppercase">Last time<br>it got <span style="background: #B3203C; color: #FFFFFF; padding: 0 12px">loud.</span></h2>
+<p style="margin: 0; max-width: 360px; font-size: 18px; line-height: 1.5">Two editions, 100+ founders and operators. Scraped knees, rematches promised, and more than a few hires made on the sidelines.</p>
+</div>
+<div class="swipe" style="align-items: center; gap: 10px; margin-bottom: 4px; font-weight: 800; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #B3203C">Swipe the memories <span class="nudge" style="display: inline-block">→</span></div>
+<div class="gallery reveal" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 210px; grid-auto-flow: dense; gap: 16px">
+<figure class="shot comic-tile" style="position: relative; margin: 0; grid-column: span 2; grid-row: span 2; background: #FFFFFF; border: 3px solid #1E1A1B; overflow: hidden; transform: rotate(-1deg)"><svg role="img" aria-label="Comic: a sweaty founder with a racket being asked about burn rate by a VC holding coffee, courtside" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" style="display: block; width: 100%; height: 100%"><defs><pattern id="ht1" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#B3203C" opacity=".18"></circle></pattern></defs><rect width="600" height="360" fill="#FFFFFF"></rect><rect width="600" height="360" fill="url(#ht1)"></rect><rect x="0" y="300" width="600" height="60" fill="#F3E3E6"></rect><path d="M0 300 L600 300" stroke="#1E1A1B" stroke-width="3"></path><path d="M430 300 L430 170 M600 170 L430 170" stroke="#1E1A1B" stroke-width="5"></path><path d="M440 172 L440 236" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M454 172 L454 236" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M468 172 L468 236" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M482 172 L482 236" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M496 172 L496 236" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M510 172 L510 236" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M524 172 L524 236" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M538 172 L538 236" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M552 172 L552 236" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M566 172 L566 236" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M580 172 L580 236" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M594 172 L594 236" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M430 184 L600 184" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M430 198 L600 198" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M430 212 L600 212" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M430 226 L600 226" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M430 236 L600 236" stroke="#1E1A1B" stroke-width="3"></path><path d="M160 230 L156 300 M180 230 L184 300" stroke="#1E1A1B" stroke-width="9" stroke-linecap="round"></path><path d="M146 208 L194 208 L196 238 L144 238 Z" fill="#1E1A1B" stroke="#1E1A1B" stroke-width="3"></path><path d="M144 150 Q170 140 196 150 L194 212 L146 212 Z" fill="#B3203C" stroke="#1E1A1B" stroke-width="3.5" stroke-linejoin="round"></path><path d="M148 155 L138 195 L152 225" stroke="#F3D9C4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><path d="M148 155 L138 195 L152 225" stroke="#1E1A1B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0"></path><path d="M192 155 L208 135 L202 115" stroke="#F3D9C4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><path d="M192 155 L208 135 L202 115" stroke="#1E1A1B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0"></path><circle cx="170" cy="130" r="22" fill="#F3D9C4" stroke="#1E1A1B" stroke-width="3.5"></circle><path d="M148 128 Q150 102 170 104 Q192 102 192 126 Q180 116 148 128 Z" fill="#1E1A1B"></path><circle cx="179" cy="128" r="2.6" fill="#1E1A1B"></circle><path d="M174 140 Q181 143 186 138" stroke="#1E1A1B" stroke-width="2.5" fill="none" stroke-linecap="round"></path><g transform="translate(180,108) rotate(-30)"><line x1="0" y1="0" x2="0" y2="-40" stroke="#1E1A1B" stroke-width="5"></line><ellipse cx="0" cy="-66" rx="20" ry="27" fill="none" stroke="#1E1A1B" stroke-width="5"></ellipse><path d="M-12 -66 L12 -66 M0 -90 L0 -42 M-10 -78 L10 -78 M-10 -54 L10 -54" stroke="#1E1A1B" stroke-width="1.5"></path></g><path d="M210 120 q4 8 0 12 q-4 -4 0 -12Z M222 140 q4 8 0 12 q-4 -4 0 -12Z" fill="#7DB7E8" stroke="#1E1A1B" stroke-width="1.5"></path><path d="M320 230 L316 300 M340 230 L344 300" stroke="#1E1A1B" stroke-width="9" stroke-linecap="round"></path><path d="M306 208 L354 208 L356 238 L304 238 Z" fill="#C9C2BB" stroke="#1E1A1B" stroke-width="3"></path><path d="M304 150 Q330 140 356 150 L354 212 L306 212 Z" fill="#FFFFFF" stroke="#1E1A1B" stroke-width="3.5" stroke-linejoin="round"></path><path d="M308 155 L294 185 L274 179" stroke="#F3D9C4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><path d="M308 155 L294 185 L274 179" stroke="#1E1A1B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0"></path><path d="M352 155 L360 195 L356 221" stroke="#F3D9C4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><path d="M352 155 L360 195 L356 221" stroke="#1E1A1B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0"></path><circle cx="330" cy="130" r="22" fill="#F3D9C4" stroke="#1E1A1B" stroke-width="3.5"></circle><path d="M309 134 Q306 124 314 124" stroke="#1E1A1B" stroke-width="4" fill="none"></path><rect x="309" y="124" width="20" height="9" rx="2" fill="#1E1A1B"></rect><path d="M326 140 Q319 143 314 138" stroke="#1E1A1B" stroke-width="2.5" fill="none" stroke-linecap="round"></path><path d="M304 152 L314 212 L346 212 L356 152 L344 148 L330 196 L316 148 Z" fill="#1E1A1B"></path><path d="M270 164 L290 164 L287 190 L273 190 Z" fill="#FFFFFF" stroke="#1E1A1B" stroke-width="3"></path><rect x="268" y="160" width="24" height="6" fill="#B3203C" stroke="#1E1A1B" stroke-width="2"></rect></svg><div style="position: absolute; left: 1%; top: 5%; width: 25%; background: #FFFFFF; border: 3px solid #1E1A1B; border-radius: 18px; padding: 8px 12px; font-weight: 800; font-style: italic; font-size: clamp(11px, 1.5vw, 16px); line-height: 1.15; color: #1E1A1B">3–0 down. Ask me after this set.<span aria-hidden="true" style="position: absolute; right: 18px; bottom: -10px; width: 16px; height: 16px; background: #FFFFFF; border-right: 3px solid #1E1A1B; border-bottom: 3px solid #1E1A1B; transform: rotate(45deg)"></span></div><div style="position: absolute; left: 58%; top: 5%; width: 36%; background: #FFFFFF; border: 3px solid #1E1A1B; border-radius: 18px; padding: 8px 12px; font-weight: 800; font-style: italic; font-size: clamp(11px, 1.5vw, 16px); line-height: 1.15; color: #1E1A1B">Love the energy. So… what's your burn?<span aria-hidden="true" style="position: absolute; left: 18px; bottom: -10px; width: 16px; height: 16px; background: #FFFFFF; border-right: 3px solid #1E1A1B; border-bottom: 3px solid #1E1A1B; transform: rotate(45deg)"></span></div></figure>
+<figure class="shot photo tall" style="grid-row: span 2; transform: rotate(1.5deg); position: relative; margin: 0; border: 3px solid #1E1A1B; overflow: hidden; background: #1E1A1B"><img src="assets/pickleball.jpg" alt="A player stretches low for a pickleball return on a pink court" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%"></figure>
+<figure class="shot photo" style="transform: rotate(-2deg); position: relative; margin: 0; border: 3px solid #1E1A1B; overflow: hidden; background: #1E1A1B"><img src="assets/football.jpg" alt="Mixed teams mid-game on a floodlit football turf" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%"></figure>
+<figure class="shot photo" style="transform: rotate(1deg); position: relative; margin: 0; border: 3px solid #1E1A1B; overflow: hidden; background: #1E1A1B"><img src="assets/padel-courtside.jpg" alt="Players grinning courtside at the padel arena" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 40%"></figure>
+<figure class="shot photo tall" style="grid-row: span 2; transform: rotate(-1deg); position: relative; margin: 0; border: 3px solid #1E1A1B; overflow: hidden; background: #1E1A1B"><img src="assets/badminton-squad.jpg" alt="A five-person squad with rackets at the badminton hall" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%"></figure>
+<figure class="shot comic-tile" style="position: relative; margin: 0; grid-column: span 2; grid-row: span 2; background: #FFFFFF; border: 3px solid #1E1A1B; overflow: hidden; transform: rotate(1deg)"><svg role="img" aria-label="Comic: two rival founders in matching red jerseys side-eyeing each other while pulling the same rope" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" style="display: block; width: 100%; height: 100%"><defs><pattern id="ht2" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#B3203C" opacity=".18"></circle></pattern></defs><rect width="600" height="360" fill="#FFFFFF"></rect><rect width="600" height="360" fill="url(#ht2)"></rect><rect x="0" y="300" width="600" height="60" fill="#E9E1D6"></rect><path d="M0 300 L600 300" stroke="#1E1A1B" stroke-width="3"></path><path d="M0 200 Q300 214 600 196" stroke="#A7834F" stroke-width="12" fill="none"></path><path d="M0 200 Q300 214 600 196" stroke="#C9A77C" stroke-width="12" stroke-dasharray="8 8" fill="none"></path><path d="M220 230 L216 300 M240 230 L244 300" stroke="#1E1A1B" stroke-width="9" stroke-linecap="round"></path><path d="M206 208 L254 208 L256 238 L204 238 Z" fill="#1E1A1B" stroke="#1E1A1B" stroke-width="3"></path><path d="M204 150 Q230 140 256 150 L254 212 L206 212 Z" fill="#B3203C" stroke="#1E1A1B" stroke-width="3.5" stroke-linejoin="round"></path><path d="M208 155 L178 205 L138 213" stroke="#F3D9C4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><path d="M208 155 L178 205 L138 213" stroke="#1E1A1B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0"></path><circle cx="230" cy="130" r="22" fill="#F3D9C4" stroke="#1E1A1B" stroke-width="3.5"></circle><path d="M208 128 Q210 102 230 104 Q252 102 252 126 Q240 116 208 128 Z" fill="#1E1A1B"></path><circle cx="239" cy="128" r="2.6" fill="#1E1A1B"></circle><path d="M234 140 Q241 143 246 138" stroke="#1E1A1B" stroke-width="2.5" fill="none" stroke-linecap="round"></path><path d="M350 230 L346 300 M370 230 L374 300" stroke="#1E1A1B" stroke-width="9" stroke-linecap="round"></path><path d="M336 208 L384 208 L386 238 L334 238 Z" fill="#1E1A1B" stroke="#1E1A1B" stroke-width="3"></path><path d="M334 150 Q360 140 386 150 L384 212 L336 212 Z" fill="#B3203C" stroke="#1E1A1B" stroke-width="3.5" stroke-linejoin="round"></path><path d="M338 155 L298 201 L248 213" stroke="#F3D9C4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><path d="M338 155 L298 201 L248 213" stroke="#1E1A1B" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity="0"></path><circle cx="360" cy="130" r="22" fill="#F3D9C4" stroke="#1E1A1B" stroke-width="3.5"></circle><circle cx="366" cy="104" r="9" fill="#1E1A1B"></circle><path d="M338 130 Q338 104 360 106 Q382 104 382 130 Q364 118 338 130 Z" fill="#1E1A1B"></path><circle cx="351" cy="128" r="2.6" fill="#1E1A1B"></circle><path d="M356 140 Q349 143 344 138" stroke="#1E1A1B" stroke-width="2.5" fill="none" stroke-linecap="round"></path><path d="M258 96 l14 -6 M262 108 l16 0 M332 96 l-14 -6 M328 108 l-16 0" stroke="#1E1A1B" stroke-width="3" stroke-linecap="round"></path><text x="230" y="200" font-family="Archivo, sans-serif" font-weight="900" font-style="italic" font-size="13" fill="#FFFFFF" text-anchor="middle">CEO</text><text x="360" y="200" font-family="Archivo, sans-serif" font-weight="900" font-style="italic" font-size="13" fill="#FFFFFF" text-anchor="middle">CEO</text><path d="M470 150 L540 150 M480 170 L560 170 M470 230 L550 230" stroke="#1E1A1B" stroke-width="3" stroke-linecap="round"></path></svg><div style="position: absolute; left: 3%; top: 4%; width: 30%; background: #FFFFFF; border: 3px solid #1E1A1B; border-radius: 18px; padding: 8px 12px; font-weight: 800; font-style: italic; font-size: clamp(11px, 1.5vw, 16px); line-height: 1.15; color: #1E1A1B">You copied our onboarding.<span aria-hidden="true" style="position: absolute; right: 18px; bottom: -10px; width: 16px; height: 16px; background: #FFFFFF; border-right: 3px solid #1E1A1B; border-bottom: 3px solid #1E1A1B; transform: rotate(45deg)"></span></div><div style="position: absolute; left: 64%; top: 4%; width: 30%; background: #FFFFFF; border: 3px solid #1E1A1B; border-radius: 18px; padding: 8px 12px; font-weight: 800; font-style: italic; font-size: clamp(11px, 1.5vw, 16px); line-height: 1.15; color: #1E1A1B">Pull now. Sue later.<span aria-hidden="true" style="position: absolute; left: 18px; bottom: -10px; width: 16px; height: 16px; background: #FFFFFF; border-right: 3px solid #1E1A1B; border-bottom: 3px solid #1E1A1B; transform: rotate(45deg)"></span></div></figure>
+<figure class="shot photo" style="grid-row: span 2; transform: rotate(-1.5deg); position: relative; margin: 0; border: 3px solid #1E1A1B; overflow: hidden; background: #1E1A1B"><img src="assets/tug-of-war.jpg" alt="A mixed squad leaning back hard on the tug of war rope under floodlights" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 33% 60%"></figure>
+<figure class="shot photo wide" style="grid-column: span 2; transform: rotate(0.8deg); position: relative; margin: 0; border: 3px solid #1E1A1B; overflow: hidden; background: #1E1A1B"><img src="assets/group-shot.jpg" alt="Every squad together on the turf at the end of the night" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%"></figure>
+<figure class="shot comic-tile" style="position: relative; margin: 0; grid-column: span 2; grid-row: span 2; background: #FFFFFF; border: 3px solid #1E1A1B; overflow: hidden; transform: rotate(-0.8deg)"><svg role="img" aria-label="Comic: a Bengaluru auto rickshaw at night carrying two founders and a trophy home" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" style="display: block; width: 100%; height: 100%"><defs><pattern id="ht3" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.6" fill="#B3203C" opacity=".18"></circle></pattern></defs><rect width="600" height="360" fill="#1E1A1B"></rect><circle cx="520" cy="60" r="26" fill="#F3E3C0"></circle><path d="M0 230 L0 170 L40 170 L40 140 L80 140 L80 190 L120 190 L120 120 L150 120 L150 100 L170 100 L170 180 L220 180 L220 150 L270 150 L270 200 L320 200 L320 130 L360 130 L360 175 L420 175 L420 150 L460 150 L460 195 L520 195 L520 160 L560 160 L560 200 L600 200 L600 230 Z" fill="#3A3435"></path><rect x="50" y="150" width="8" height="8" fill="#F3E3C0"></rect><rect x="130" y="130" width="8" height="8" fill="#F3E3C0"></rect><rect x="130" y="150" width="8" height="8" fill="#F3E3C0"></rect><rect x="330" y="140" width="8" height="8" fill="#F3E3C0"></rect><rect x="330" y="160" width="8" height="8" fill="#F3E3C0"></rect><rect x="430" y="160" width="8" height="8" fill="#F3E3C0"></rect><rect x="530" y="170" width="8" height="8" fill="#F3E3C0"></rect><rect x="230" y="160" width="8" height="8" fill="#F3E3C0"></rect><rect x="0" y="230" width="600" height="130" fill="#2B2627"></rect><path d="M0 300 L600 300" stroke="#F3E3C0" stroke-width="4" stroke-dasharray="30 24"></path><g transform="translate(140,110)"><path d="M30 160 L30 70 Q34 30 90 26 L250 26 Q290 30 296 70 L300 160 Z" fill="#2E7D4F" stroke="#1E1A1B" stroke-width="4"></path><path d="M30 70 L300 70" stroke="#1E1A1B" stroke-width="4"></path><path d="M28 26 L300 26 Q306 18 296 14 L40 14 Q26 16 28 26 Z" fill="#F2C230" stroke="#1E1A1B" stroke-width="4"></path><path d="M30 160 L300 160 L300 196 L30 196 Z" fill="#F2C230" stroke="#1E1A1B" stroke-width="4"></path><path d="M0 120 Q-8 70 30 70 L30 160 L0 160 Z" fill="#F2C230" stroke="#1E1A1B" stroke-width="4"></path><circle cx="-2" cy="104" r="10" fill="#F3E3C0" stroke="#1E1A1B" stroke-width="3"></circle><circle cx="70" cy="200" r="26" fill="#1E1A1B"></circle><circle cx="70" cy="200" r="10" fill="#C9C2BB"></circle><circle cx="260" cy="200" r="26" fill="#1E1A1B"></circle><circle cx="260" cy="200" r="10" fill="#C9C2BB"></circle><rect x="120" y="78" width="160" height="80" fill="#3A3435" stroke="#1E1A1B" stroke-width="3"></rect></g><rect x="282" y="230" width="40" height="38" fill="#B3203C" stroke="#1E1A1B" stroke-width="3"></rect><rect x="352" y="230" width="40" height="38" fill="#B3203C" stroke="#1E1A1B" stroke-width="3"></rect><circle cx="302" cy="212" r="20" fill="#F3D9C4" stroke="#1E1A1B" stroke-width="3.5"></circle><path d="M282 210 Q284 186 302 188 Q322 186 322 208 Q310 200 282 210 Z" fill="#1E1A1B"></path><circle cx="310" cy="210" r="2.5" fill="#1E1A1B"></circle><path d="M305 221 Q312 224 316 219" stroke="#1E1A1B" stroke-width="2.5" fill="none"></path><circle cx="372" cy="212" r="20" fill="#F3D9C4" stroke="#1E1A1B" stroke-width="3.5"></circle><circle cx="372" cy="188" r="8" fill="#1E1A1B"></circle><path d="M352 212 Q352 188 372 190 Q392 188 392 212 Q374 202 352 212 Z" fill="#1E1A1B"></path><circle cx="364" cy="210" r="2.5" fill="#1E1A1B"></circle><path d="M369 221 Q362 224 358 219" stroke="#1E1A1B" stroke-width="2.5" fill="none"></path><path d="M326 196 L348 196 L346 214 Q337 222 328 214 Z M335 222 L339 222 L339 232 L345 236 L329 236 L335 232 Z" fill="#F2C230" stroke="#1E1A1B" stroke-width="2.5"></path><rect x="168" y="230" width="38" height="38" fill="#C9C2BB" stroke="#1E1A1B" stroke-width="3"></rect><circle cx="187" cy="212" r="20" fill="#F3D9C4" stroke="#1E1A1B" stroke-width="3.5"></circle><path d="M167 210 Q169 186 187 188 Q207 186 207 208 Q195 200 167 210 Z" fill="#1E1A1B"></path><circle cx="179" cy="210" r="2.5" fill="#1E1A1B"></circle><path d="M184 221 Q177 224 173 219" stroke="#1E1A1B" stroke-width="2.5" fill="none"></path><path d="M167 206 Q187 182 207 206 Z" fill="#7A6A55" stroke="#1E1A1B" stroke-width="2.5"></path></svg><div style="position: absolute; left: 2%; top: 5%; width: 32%; background: #FFFFFF; border: 3px solid #1E1A1B; border-radius: 18px; padding: 8px 12px; font-weight: 800; font-style: italic; font-size: clamp(11px, 1.5vw, 16px); line-height: 1.15; color: #1E1A1B">HSR? Silk Board, one hour.<span aria-hidden="true" style="position: absolute; left: 18px; bottom: -10px; width: 16px; height: 16px; background: rgb(255, 255, 255); border-right: 3px solid rgb(30, 26, 27); border-bottom: 3px solid rgb(30, 26, 27); transform: rotate(45deg)"></span></div><div style="position: absolute; left: 40%; top: 4%; width: 30%; background: #FFFFFF; border: 3px solid #1E1A1B; border-radius: 18px; padding: 8px 12px; font-weight: 800; font-style: italic; font-size: clamp(11px, 1.5vw, 16px); line-height: 1.15; color: #1E1A1B">Same direction — split the auto?<span aria-hidden="true" style="position: absolute; right: 18px; bottom: -10px; width: 16px; height: 16px; background: #FFFFFF; border-right: 3px solid #1E1A1B; border-bottom: 3px solid #1E1A1B; transform: rotate(45deg)"></span></div><div style="position: absolute; left: 64%; top: 30%; width: 33%; background: #FFFFFF; border: 3px solid #1E1A1B; border-radius: 18px; padding: 8px 12px; font-weight: 800; font-style: italic; font-size: clamp(11px, 1.5vw, 16px); line-height: 1.15; color: #1E1A1B">Only if you intro me to your VC.<span aria-hidden="true" style="position: absolute; left: 18px; bottom: -10px; width: 16px; height: 16px; background: #FFFFFF; border-right: 3px solid #1E1A1B; border-bottom: 3px solid #1E1A1B; transform: rotate(45deg)"></span></div></figure>
+<figure class="shot photo" style="grid-column: span 2; transform: rotate(1deg); position: relative; margin: 0; border: 3px solid #1E1A1B; overflow: hidden; background: #1E1A1B"><img src="assets/huddle.jpg" alt="Players sitting in a big circle on the turf for the pre-game briefing" loading="lazy" decoding="async" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%"></figure>
+</div>
+</div>
+</section>
+
+<!-- WARM-UP GAME: TUG OF WAR -->
+
+
+<!-- SPORTS -->
+<section id="warmup" class="sec" style="position: relative; padding: 120px 5% 40px">
+<div style="max-width: 1100px; margin: 0 auto">
+<div class="reveal" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 32px">
+<div>
+<div style="display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13px; letter-spacing: 0.25em; text-transform: uppercase; color: #B3203C"><span class="live" style="width: 10px; height: 10px; border-radius: 50%; background: #B3203C"></span>Warm-up round</div>
+<h2 style="margin: 10px 0 0; font-weight: 900; font-style: italic; font-stretch: 110%; font-size: clamp(48px, 7vw, 104px); line-height: 0.86; letter-spacing: -0.03em; text-transform: uppercase">Tug of war.<br>Tap to pull.</h2>
+</div>
+<p style="margin: 0; max-width: 340px; font-size: 18px; line-height: 1.5">10 seconds. Drag the flag past your line before the rival squad does. They get stronger every second.</p>
+</div>
+
+<div class="game-card" style="border: 3px solid #1E1A1B; box-shadow: 12px 12px 0 #1E1A1B; padding: 40px 36px; background: #FFFFFF">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: end; font-weight: 800; text-transform: uppercase">
+<div><div style="font-size: 11px; letter-spacing: 0.2em; color: #5E5658">Time</div><div style="font-size: 36px; font-weight: 900; font-style: italic; font-variant-numeric: tabular-nums"><span id="g-time">10.0s</span></div></div>
+<div style="text-align: center"><div style="font-size: 11px; letter-spacing: 0.2em; color: #5E5658">Your pulls</div><div style="font-size: 36px; font-weight: 900; font-style: italic; color: #B3203C; font-variant-numeric: tabular-nums"><span id="g-taps">0</span></div></div>
+<div style="text-align: right"><div style="font-size: 11px; letter-spacing: 0.2em; color: #5E5658">Best</div><div style="font-size: 36px; font-weight: 900; font-style: italic; font-variant-numeric: tabular-nums"><span id="g-best">0</span></div></div>
+</div>
+
+<div style="position: relative; margin-top: 28px; height: 120px; display: flex; align-items: center; justify-content: space-between">
+<svg class="fig leanL" aria-hidden="true" width="64" height="96" viewBox="0 0 40 60" fill="none" stroke="#1E1A1B" stroke-width="3.5" stroke-linecap="round" style="position: relative; z-index: 1"><circle cx="20" cy="8" r="6"></circle><path d="M20 14 L20 36 M20 36 L10 58 M20 36 L30 58 M20 22 L38 26"></path></svg>
+<div style="position: absolute; left: 50%; top: 18px; bottom: 18px; width: 4px; margin-left: -2px; background: repeating-linear-gradient(#1E1A1B 0 8px, transparent 8px 14px)"></div>
+<div style="position: absolute; left: 10%; top: 10px; bottom: 10px; width: 3px; background: #1E1A1B"></div>
+<div style="position: absolute; right: 10%; top: 10px; bottom: 10px; width: 3px; background: #B3203C"></div>
+<div id="g-rope" style="position: absolute; left: 8%; right: 8%; top: 50%; height: 10px; margin-top: -5px; border-radius: 5px; background: repeating-linear-gradient(-45deg, #C9A77C 0 6px, #A7834F 6px 12px)"></div>
+<div id="g-flag" style="position: absolute; top: 50%; left: 50%; width: 0; height: 0; transition: left .1s linear">
+<div style="position: absolute; left: -2px; bottom: 0; width: 4px; height: 52px; background: #1E1A1B"></div>
+<div style="position: absolute; left: 2px; bottom: 30px; width: 34px; height: 22px; background: #B3203C; clip-path: polygon(0 0, 100% 50%, 0 100%)"></div>
+</div>
+<svg class="fig leanR" aria-hidden="true" width="64" height="96" viewBox="0 0 40 60" fill="none" stroke="#B3203C" stroke-width="3.5" stroke-linecap="round" style="position: relative; z-index: 1"><circle cx="20" cy="8" r="6"></circle><path d="M20 14 L20 36 M20 36 L10 58 M20 36 L30 58 M20 22 L2 26"></path></svg>
+</div>
+<div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase"><span>Rival squad</span><span style="color: #B3203C">Your squad</span></div>
+
+<div style="display: flex; flex-direction: column; align-items: center; gap: 16px; margin-top: 28px">
+<div id="g-result" class="pop" aria-live="polite" hidden style="text-align: center">
+<div id="g-rtitle" style="font-weight: 900; font-style: italic; font-size: clamp(30px, 5vw, 52px); text-transform: uppercase; line-height: 0.95"></div>
+<div id="g-rtext" style="margin-top: 8px; font-size: 16px; color: #5E5658"></div>
+</div>
+<button type="button" id="g-btn" class="pullbtn" style="width: 160px; height: 160px; border-radius: 50%; border: 4px solid #1E1A1B; background: #B3203C; color: #FFFFFF; font-family: inherit; font-weight: 900; font-style: italic; font-size: 30px; line-height: 0.95; text-transform: uppercase; cursor: pointer; box-shadow: 6px 6px 0 #1E1A1B">Tap to start</button>
+<p style="margin: 0; font-weight: 800; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase">Do it for real on Dec 19</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="sec" style="position: relative; background: #1E1A1B; color: #FFFFFF; padding: 110px 5%; overflow: hidden">
+<div class="slash mslash" aria-hidden="true" style="position: absolute; right: -10%; top: 12%; width: 40%; height: 70px; background: #B3203C"></div>
+<div class="slash mslash" aria-hidden="true" style="position: absolute; right: -4%; top: 44%; width: 30%; height: 40px; background: #B3203C; animation-delay: -2s"></div>
+<div style="position: relative; max-width: 1240px; margin: 0 auto">
+<h2 class="reveal" style="margin: 0 0 56px; font-weight: 900; font-style: italic; font-stretch: 110%; font-size: clamp(48px, 7vw, 104px); line-height: 0.88; letter-spacing: -0.03em; text-transform: uppercase">How the<br>day plays out</h2>
+<div class="reveal" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 24px">
+<div style="border-top: 3px solid #B3203C; padding-top: 20px">
+<div style="font-size: 72px; font-weight: 900; font-style: italic; color: #E05A72; line-height: 1">1</div>
+<h3 style="margin: 12px 0 8px; font-size: 26px; font-weight: 900; font-style: italic; text-transform: uppercase">Build your five</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D3CCCD">Rally your cofounders, your team or your Twitter mutuals. Coming solo or with a friend? We'll draft you into a squad of 5.</p>
+</div>
+<div style="border-top: 3px solid #B3203C; padding-top: 20px">
+<div style="font-size: 72px; font-weight: 900; font-style: italic; color: #E05A72; line-height: 1">2</div>
+<h3 style="margin: 12px 0 8px; font-size: 26px; font-weight: 900; font-style: italic; text-transform: uppercase">Play every court</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D3CCCD">Rotate through badminton, pickleball, football and padel. Every match counts toward your squad's tally.</p>
+</div>
+<div style="border-top: 3px solid #B3203C; padding-top: 20px">
+<div style="font-size: 72px; font-weight: 900; font-style: italic; color: #E05A72; line-height: 1">3</div>
+<h3 style="margin: 12px 0 8px; font-size: 26px; font-weight: 900; font-style: italic; text-transform: uppercase">Meet between sets</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D3CCCD">The sidelines are the networking. Founders and operators from across Bengaluru, minus the lanyards.</p>
+</div>
+<div style="border-top: 3px solid #B3203C; padding-top: 20px">
+<div style="font-size: 72px; font-weight: 900; font-style: italic; color: #E05A72; line-height: 1">4</div>
+<h3 style="margin: 12px 0 8px; font-size: 26px; font-weight: 900; font-style: italic; text-transform: uppercase">Pull for the cup</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #D3CCCD">Tug of war closes the night. Winners lift the BLR Cup. Everyone leaves with new people in their phone.</p>
+</div>
+</div>
+</div>
+</section>
+
+
+<!-- WHO -->
+<section class="who" style="position: relative; padding: 110px 5%">
+<div style="max-width: 1240px; margin: 0 auto; border: 3px solid #1E1A1B; background: #FFFFFF; box-shadow: 14px 14px 0 #1E1A1B; display: flex; flex-wrap: wrap; overflow: hidden">
+<div class="who-pad" style="flex: 1 1 420px; padding: 56px 48px">
+<div style="font-weight: 800; font-size: 14px; letter-spacing: 0.3em; text-transform: uppercase; color: #B3203C">Who shows up</div>
+<h2 class="reveal" style="margin: 16px 0 20px; font-weight: 900; font-style: italic; font-size: clamp(36px, 5vw, 68px); line-height: 0.92; text-transform: uppercase; letter-spacing: -0.02em">Founders. Operators. People who miss playing.</h2>
+<p style="margin: 0; font-size: 18px; line-height: 1.55; max-width: 520px">No pitch decks, no panels. Just Bengaluru's builders on a court together for an afternoon — the best way we know to turn a LinkedIn connection into an actual friend.</p>
+</div>
+<div class="who-art" style="flex: 1 1 320px; position: relative; min-height: 320px; background: #B3203C; overflow: hidden">
+<div class="bob" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; margin: -120px 0 0 -120px; width: 240px; height: 240px; border-radius: 50%; border: 6px solid #FFFFFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 900; font-style: italic; font-size: 23px; line-height: 0.92; text-align: center; text-transform: uppercase; flex-direction: column"><span style="display: block; font-size: 14px; letter-spacing: 0.2em; margin-bottom: 6px">Warning</span>May<br>suddenly<br>become<br>competitive</div>
+<div class="ball" aria-hidden="true" style="position: absolute; left: 14%; bottom: 16%; width: 34px; height: 34px; border-radius: 50%; background: #FFFFFF; border: 3px solid #1E1A1B"></div>
+</div>
+</div>
+</section>
+
+
+<!-- REGISTER CTA -->
+<section id="register" class="reg" style="position: relative; background: #B3203C; color: #FFFFFF; border-top: 3px solid #1E1A1B; padding: 120px 5% 100px; overflow: hidden; text-align: center">
+<div aria-hidden="true" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 900; font-style: italic; font-size: 34vw; line-height: 1; color: rgba(255,255,255,.06); white-space: nowrap; pointer-events: none">CUP</div>
+<div style="position: relative; max-width: 960px; margin: 0 auto">
+<h2 class="reveal" style="margin: 0; font-weight: 900; font-style: italic; font-stretch: 115%; font-size: clamp(52px, 9vw, 140px); line-height: 0.84; letter-spacing: -0.04em; text-transform: uppercase">Your squad.<br>Your city.<br>Your cup.</h2>
+<p style="margin: 28px auto 0; max-width: 560px; font-size: 20px; line-height: 1.5; font-weight: 500; color: #FBECEE">Dec 19 · 3 – 9 PM · The Social Grid, Koramangala · ₹1,000 per person</p>
+<p style="display: inline-block; margin: 40px 0 0; padding: 16px 32px; border: 3px solid #FFFFFF; border-radius: 999px; font-weight: 900; font-style: italic; font-size: 22px; text-transform: uppercase">Registrations open soon</p>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: #1E1A1B; color: #FFFFFF; padding: 40px 5%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div style="font-weight: 900; font-style: italic; font-size: 28px; text-transform: uppercase">The BLR Cup<span style="color: #E9B8C2">.</span></div>
+<div style="font-size: 14px; letter-spacing: 0.2em; text-transform: uppercase; color: #D3CCCD">Play hard · Meet your people · Bengaluru</div>
+<a href="#" data-link="social" style="color: #E9B8C2; font-weight: 700; font-size: 15px">Follow along →</a>
+</footer>
+
+<!-- PHONE STICKY REGISTER BAR -->
+<div class="mbar off" aria-hidden="true" style="position: sticky; bottom: 14px; z-index: 20; margin: 0 14px; padding: 6px 6px 6px 18px; background: #FFFFFF; color: #1E1A1B; border: 3px solid #1E1A1B; border-radius: 999px; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 5px 5px 0 #B3203C">
+<div style="font-weight: 900; font-style: italic; font-size: 15px; text-transform: uppercase; white-space: nowrap">Dec 19 · <span id="days-left" style="color: #B3203C">–</span> days to go</div>
+<span style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; background: #B3203C; color: #FFFFFF; border-radius: 999px; font-weight: 900; font-style: italic; font-size: 12px; text-transform: uppercase; white-space: nowrap">Opening soon</span>
+</div>
+
+</main>
+</div>
+<div class="cur-dot" aria-hidden="true"></div>
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+/* ===== Edit these when the Offlyn links are ready ===== */
+var LINKS = {
+  register: "",  // Offlyn registration link (team)
+  solo: "",      // Offlyn link for solo players
+  social: ""     // Instagram / X profile
+};
+var EVENT_START = "2026-12-19T15:00:00+05:30";
+/* ====================================================== */
+
+(function () {
+  // CTA links
+  var toast = document.querySelector('.toast'), tt;
+  function say(msg) {
+    toast.textContent = msg; toast.classList.add('on');
+    clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 2600);
+  }
+  document.querySelectorAll('[data-link]').forEach(function (a) {
+    var url = LINKS[a.dataset.link];
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+    else a.addEventListener('click', function (e) {
+      e.preventDefault();
+      say(a.dataset.link === 'social' ? 'Socials coming soon' : 'Registrations open soon — watch this space');
+    });
+  });
+
+  // Countdown
+  var target = Date.parse(EVENT_START);
+  var els = { d: 'cd-d', h: 'cd-h', m: 'cd-m', s: 'cd-s' };
+  for (var k in els) els[k] = document.getElementById(els[k]);
+  var daysEl = document.getElementById('days-left');
+  function pad(n) { return n < 10 ? '0' + n : String(n); }
+  function setNum(el, v) {
+    if (el.textContent === v) return;
+    el.textContent = v; el.classList.remove('num'); void el.offsetWidth; el.classList.add('num');
+  }
+  function tick() {
+    var diff = Math.max(0, target - Date.now()), s = Math.floor(diff / 1000);
+    setNum(els.d, pad(Math.floor(s / 86400)));
+    setNum(els.h, pad(Math.floor((s % 86400) / 3600)));
+    setNum(els.m, pad(Math.floor((s % 3600) / 60)));
+    setNum(els.s, pad(s % 60));
+    daysEl.textContent = Math.ceil(diff / 86400000);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // Phone bar: show only between the hero and the closing section
+  var bar = document.querySelector('.mbar');
+  if ('IntersectionObserver' in window) {
+    var vis = {};
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { vis[e.target.id || 'foot'] = e.isIntersecting; });
+      bar.classList.toggle('off', !!(vis.top || vis.register || vis.foot));
+    });
+    io.observe(document.getElementById('top'));
+    io.observe(document.getElementById('register'));
+    io.observe(document.querySelector('footer'));
+  } else bar.classList.remove('off');
+
+  // Cursor dot
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dot = document.querySelector('.cur-dot');
+  if (!reduce && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var tx = -100, ty = -100, bx = -100, by = -100, seen = false;
+    window.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!seen) { seen = true; bx = tx; by = ty; dot.style.opacity = '1'; }
+    });
+    document.addEventListener('mouseleave', function () { dot.style.opacity = '0'; seen = false; });
+    (function loop() {
+      bx += (tx - bx) * 0.35; by += (ty - by) * 0.35;
+      dot.style.transform = 'translate(' + bx + 'px,' + by + 'px)';
+      requestAnimationFrame(loop);
+    })();
+  }
+
+  // Tug of war
+  var saved = 0;
+  try { saved = +(localStorage.getItem('blrcup-best') || 0); } catch (e) {}
+  var g = { pos: 0, playing: false, time: 10, taps: 0, best: saved, timer: null };
+  var $ = function (id) { return document.getElementById(id); };
+  var tEl = $('g-time'), tapEl = $('g-taps'), bestEl = $('g-best'), flag = $('g-flag'), rope = $('g-rope'),
+      btn = $('g-btn'), res = $('g-result'), rt = $('g-rtitle'), rx = $('g-rtext');
+  rope.className = '';
+  function render() {
+    tEl.textContent = g.time.toFixed(1) + 's';
+    tapEl.textContent = g.taps;
+    bestEl.textContent = g.best;
+    flag.style.left = (50 + g.pos * 0.4) + '%';
+  }
+  function start() {
+    clearInterval(g.timer);
+    g.pos = 0; g.taps = 0; g.time = 10; g.playing = true;
+    res.hidden = true; btn.textContent = 'Pull!';
+    g.timer = setInterval(function () {
+      g.time = Math.max(0, g.time - 0.1);
+      g.pos = Math.max(-100, g.pos - (1.2 + (10 - g.time) * 0.13));
+      render();
+      if (g.pos <= -100) end(false);
+      else if (g.time <= 0) end(g.pos > 0);
+    }, 100);
+  }
+  function end(win) {
+    clearInterval(g.timer); g.playing = false;
+    g.best = Math.max(g.best, g.taps);
+    try { localStorage.setItem('blrcup-best', g.best); } catch (e) {}
+    rt.textContent = win ? 'You out-pulled them!' : 'Dragged over the line.';
+    rt.style.color = win ? '#B3203C' : '#1E1A1B';
+    rx.textContent = win ? g.taps + ' pulls. Bring that energy (and 4 friends) on Dec 19.'
+                         : g.taps + ' pulls. Get your squad together and take revenge on Dec 19.';
+    res.hidden = false; res.classList.remove('pop'); void res.offsetWidth; res.classList.add('pop');
+    btn.textContent = 'Rematch';
+    render();
+  }
+  btn.addEventListener('click', function () {
+    if (!g.playing) start();
+    g.pos = Math.min(100, g.pos + 4.5); g.taps++;
+    rope.classList.remove('jolt'); void rope.offsetWidth; rope.classList.add('jolt');
+    render();
+    if (g.pos >= 100) end(true);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
