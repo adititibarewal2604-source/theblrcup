@@ -512,18 +512,20 @@ var EVENT_START = "2026-12-19T15:00:00+05:30";
   }
   tick(); setInterval(tick, 1000);
 
-  // Phone bar: show only between the hero and the closing section
-  var bar = document.querySelector('.mbar');
+  // Phone bar: show after a little scroll, hide over the closing section
+  var bar = document.querySelector('.mbar'), nearEnd = false;
+  function upd() { bar.classList.toggle('off', window.scrollY < 120 || nearEnd); }
   if ('IntersectionObserver' in window) {
     var vis = {};
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { vis[e.target.id || 'foot'] = e.isIntersecting; });
-      bar.classList.toggle('off', !!(vis.top || vis.register || vis.foot));
+      nearEnd = !!(vis.register || vis.foot); upd();
     });
-    io.observe(document.getElementById('top'));
     io.observe(document.getElementById('register'));
     io.observe(document.querySelector('footer'));
-  } else bar.classList.remove('off');
+  }
+  window.addEventListener('scroll', upd, { passive: true });
+  upd();
 
   // Cursor dot
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
